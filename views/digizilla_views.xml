@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+                    <notebook>
+                        <page string="Notes">
+                            <group>
+                                <field name="notes"/>
+                            </group>
+                        </page>
+                        <page string="Comments">
+                            <group>
+                                <field name="comments"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+    <record id="view_digizilla_kanban" model="ir.ui.view">
+        <field name="name">digizilla.kanban</field>
+        <field name="model">digizilla.digizilla</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <field name="name"/>
+                            <div><field name="company_id"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_digizilla_form" model="ir.ui.view">
+        <field name="name">digizilla.form</field>
+        <field name="model">digizilla.digizilla</field>
+        <field name="arch" type="xml">
+            <form string="Digizilla">
+                <header>
+                    <field name="company_id"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="gender"/>
+                        <field name="country_id"/>
+                        <field name="joining_date"/>
+                        <field name="tag_ids" widget="many2many_tags"/>
+                        <field name="customer_ids"/>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <group>
+                                <field name="notes"/>
+                            </group>
+                        </page>
+                        <page string="Comments">
+                            <group>
+                                <field name="comments"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_digizilla" model="ir.actions.act_window">
+        <field name="name">Digizilla</field>
+        <field name="res_model">digizilla.digizilla</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create Digizilla records.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_digizilla_root" name="Digizilla" sequence="80"/>
+    <menuitem id="menu_digizilla_records" name="Digizillas" parent="menu_digizilla_root" sequence="10" action="action_digizilla"/>
+
+</odoo>

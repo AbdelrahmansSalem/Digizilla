@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_digizilla_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="page">
+                    <h2>Digizilla: <t t-esc="o.name"/></h2>
+                    <table class="table table-sm">
+                        <tr><th>Company</th><td><t t-esc="o.company_id.name or ''"/></td></tr>
+                        <tr><th>Gender</th><td><t t-esc="o.gender and dict(o._fields['gender'].selection).get(o.gender) or o.gender"/></td></tr>
+                        <tr><th>Country</th><td><t t-esc="o.country_id.name or ''"/></td></tr>
+                        <tr><th>Joining Date</th><td><t t-esc="o.joining_date or ''"/></td></tr>
+                        <tr><th>Tags</th><td><t t-esc=", ".join([t.name for t in o.tag_ids]) or ''"/></td></tr>
+                        <tr><th>Customers</th><td><t t-esc=", ".join([p.name for p in o.customer_ids]) or ''"/></td></tr>
+                        <tr><th>Notes</th><td><t t-esc="o.notes or ''"/></td></tr>
+                        <tr><th>Comments</th><td><t t-esc="o.comments or ''"/></td></tr>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <report id="action_report_digizilla" model="digizilla.digizilla" string="Digizilla Report"
+        report_type="qweb-pdf" name="digizilla.report_digizilla_document"
+        file="digizilla.report_digizilla_document"/>
+</odoo>
